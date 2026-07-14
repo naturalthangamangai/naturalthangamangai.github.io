@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanga Mangai | Ayurvedic Face Wash & Bath Powder</title>
+    <meta
+      name="description"
+      content="Shop Thanga Mangai Ayurvedic Face Wash & Bath Powder. Natural herbal care, WhatsApp support, UPI payment, and auto-generated bill."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Ayurvedic • Natural • Traditional</p>
+          <h1>Thanga Mangai</h1>
+          <p class="subtitle">
+            A gentle herbal face wash and bath powder crafted with 35 ayurvedic herbs for daily skincare, glow,
+            and a clean, refreshed feel.
+          </p>
+          <div class="cta-row">
+            <a
+              class="button primary"
+              href="https://wa.me/919876543210?text=Hi%20I%20want%20to%20buy%20Thanga%20Mangai%20Ayurvedic%20Face%20Wash%20%26%20Bath%20Powder"
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp to Order
+            </a>
+            <button class="button secondary" id="scrollToPurchase" type="button">Buy Now</button>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Product Description</h2>
+          <p>
+            Thanga Mangai is an herbal skin care powder inspired by traditional ayurvedic ingredients. It is
+            designed to support soft, clean, and healthy-looking skin while keeping the routine simple and
+            natural.
+          </p>
+          <ul>
+            <li>Suitable for face wash and bath use</li>
+            <li>Helps cleanse and refresh the skin</li>
+            <li>Made with natural herbs and botanical ingredients</li>
+            <li>Best for regular self-care and family use</li>
+          </ul>
+          <div class="product-image">
+            <img src="assets/thangamangai.jpeg" alt="Thanga Mangai Ayurvedic Face Wash & Bath Powder packaging" />
+          </div>
+        </article>
+
+        <article class="card" id="purchase">
+          <h2>Purchase & Payment</h2>
+          <div class="purchase-controls">
+            <label>
+              Quantity
+              <input id="quantity" type="number" min="1" value="1" />
+            </label>
+            <label>
+              Full Name
+              <input id="customerName" type="text" placeholder="Enter your name" />
+            </label>
+            <label>
+              Phone Number
+              <input id="customerPhone" type="tel" placeholder="Enter phone number" />
+            </label>
+            <label>
+              Address
+              <textarea id="customerAddress" rows="3" placeholder="Enter delivery address"></textarea>
+            </label>
+          </div>
+
+          <div class="price-box">
+            <div>
+              <span>Price per pack</span>
+              <strong>₹249</strong>
+            </div>
+            <div>
+              <span>Total</span>
+              <strong id="totalPrice">₹249</strong>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="button primary" id="generatePayment" type="button">Generate UPI Payment</button>
+            <button class="button secondary" id="generateBill" type="button">Generate Bill</button>
+          </div>
+
+          <div class="payment-box" id="paymentBox" hidden>
+            <h3>UPI Payment Details</h3>
+            <p><strong>UPI ID:</strong> <span id="upiId">thangamangai@upi</span></p>
+            <p><strong>Payable Amount:</strong> <span id="payableAmount">₹249</span></p>
+            <a class="button primary compact" id="upiLink" href="#">Open UPI App</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="card bill-card" id="billSection" hidden>
+        <div class="bill-header">
+          <div>
+            <h2>Generated Bill</h2>
+            <p>Save this bill after payment confirmation.</p>
+          </div>
+          <button class="button secondary compact" id="printBill" type="button">Print Bill</button>
+        </div>
+        <div id="billContent" class="bill-content"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
