@@ -1,12 +1,11 @@
 const pricePerPack = 249;
-const upiId = "thangamangai@upi";
-const payeeName = "Thanga Mangai";
 
 const quantityInput = document.getElementById("quantity");
 const customerNameInput = document.getElementById("customerName");
 const customerPhoneInput = document.getElementById("customerPhone");
 const customerAddressInput = document.getElementById("customerAddress");
 const totalPrice = document.getElementById("totalPrice");
+const upiIdEl = document.getElementById("upiId");
 const paymentBox = document.getElementById("paymentBox");
 const payableAmount = document.getElementById("payableAmount");
 const upiLink = document.getElementById("upiLink");
@@ -31,15 +30,18 @@ function updateTotals() {
   payableAmount.textContent = money(total);
 }
 
+function getPaymentValues() {
+  return {
+    upiIdValue: upiIdEl.textContent.trim(),
+    amountValue: getTotal().toFixed(2),
+    businessName: encodeURIComponent("Website Payment"),
+    transactionNote: encodeURIComponent("Order Payment"),
+  };
+}
+
 function makeUpiUrl(total) {
-  const params = new URLSearchParams({
-    pa: upiId,
-    pn: payeeName,
-    am: total.toFixed(2),
-    cu: "INR",
-    tn: "Thanga Mangai Order",
-  });
-  return `upi://pay?${params.toString()}`;
+  const { upiIdValue, amountValue, businessName, transactionNote } = getPaymentValues();
+  return `upi://pay?pa=${upiIdValue}&pn=${businessName}&am=${amountValue}&cu=INR&tn=${transactionNote}`;
 }
 
 function buildBill() {
@@ -68,7 +70,7 @@ function buildBill() {
     <div class="bill-summary">
       <div class="bill-line"><span>Thanga Mangai Ayurvedic Face Wash & Bath Powder</span><span>${getQuantity()} x ${money(pricePerPack)}</span></div>
       <div class="bill-line bill-total"><span>Total</span><span>${money(total)}</span></div>
-      <div class="bill-line"><span>UPI ID</span><span>${upiId}</span></div>
+      <div class="bill-line"><span>UPI ID</span><span>${upiIdEl.textContent.trim()}</span></div>
       <div class="bill-line"><span>Status</span><span>Pending Payment</span></div>
     </div>
   `;
@@ -94,5 +96,11 @@ document.getElementById("generatePayment").addEventListener("click", () => {
 document.getElementById("generateBill").addEventListener("click", buildBill);
 
 document.getElementById("printBill").addEventListener("click", () => window.print());
+
+document.addEventListener("DOMContentLoaded", () => {
+  const total = getTotal();
+  upiLink.href = makeUpiUrl(total);
+  paymentBox.hidden = false;
+});
 
 updateTotals();
