@@ -53,6 +53,29 @@ function makeUpiUrl(total) {
   return `intent://pay?pa=${upiIdValue}&pn=${businessName}&am=${amountValue}&cu=INR&tn=${transactionNote}#Intent;scheme=upi;package=${intentPackage};end`;
 }
 
+function tryClipboardCopy(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+
+  return new Promise((resolve, reject) => {
+    const tempInput = document.createElement("textarea");
+    tempInput.value = text;
+    tempInput.setAttribute("readonly", "");
+    tempInput.style.position = "absolute";
+    tempInput.style.left = "-9999px";
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    const copied = document.execCommand("copy");
+    document.body.removeChild(tempInput);
+    if (copied) {
+      resolve();
+    } else {
+      reject(new Error("Copy failed"));
+    }
+  });
+}
+
 function buildBill() {
   const total = getTotal();
   const name = customerNameInput.value.trim() || "Customer";
@@ -98,19 +121,27 @@ document.getElementById("generateBill").addEventListener("click", buildBill);
 
 document.getElementById("printBill").addEventListener("click", () => window.print());
 
+upiLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  const total = getTotal();
+  const url = makeUpiUrl(total);
+  window.location.href = url;
+});
+
 copyUpiButton.addEventListener("click", async () => {
   const upiId = upiIdEl.textContent.trim();
   try {
-    await navigator.clipboard.writeText(upiId);
+    await tryClipboardCopy(upiId);
     upiHint.textContent = "UPI ID copied to clipboard.";
   } catch {
-    upiHint.textContent = "Copy failed. You can long-press or manually copy the link.";
+    upiHint.textContent = "Copy failed. Please long-press the UPI ID and copy it manually.";
   }
 });
 
 function refreshPaymentSection() {
   const total = getTotal();
   upiLink.href = makeUpiUrl(total);
+  upiLink.setAttribute("target", "_self");
   upiHint.textContent = /Android/i.test(navigator.userAgent)
     ? "Android Chrome may open the configured UPI app directly. If not, use copy link."
     : "If your browser blocks direct opening, use copy link and paste it into your payment app.";
