@@ -93,15 +93,16 @@
           </div>
 
           <div class="cta-row">
-            <button class="button primary" id="generatePayment" type="button">Generate UPI Payment</button>
             <button class="button secondary" id="generateBill" type="button">Generate Bill</button>
           </div>
 
-          <div class="payment-box" id="paymentBox" hidden>
+          <div class="payment-box" id="paymentBox">
             <h3>UPI Payment Details</h3>
             <p><strong>UPI ID:</strong> <span id="upiId">msnishanth9001@oksbi</span></p>
             <p><strong>Payable Amount:</strong> <span id="payableAmount">₹249</span></p>
             <a class="button primary compact" id="upiLink" href="#">Open UPI App</a>
+            <button class="button secondary compact" id="copyUpi" type="button">Copy UPI Link</button>
+            <p id="upiHint" class="upi-hint"></p>
           </div>
         </article>
       </section>

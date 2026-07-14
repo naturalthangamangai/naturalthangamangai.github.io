@@ -212,6 +212,12 @@ textarea {
   color: var(--green);
 }
 
+.upi-hint {
+  margin-bottom: 0;
+  color: #40624d;
+  font-size: 0.95rem;
+}
+
 .bill-card {
   margin-top: 28px;
 }

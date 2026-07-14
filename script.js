@@ -9,6 +9,8 @@ const upiIdEl = document.getElementById("upiId");
 const paymentBox = document.getElementById("paymentBox");
 const payableAmount = document.getElementById("payableAmount");
 const upiLink = document.getElementById("upiLink");
+const copyUpiButton = document.getElementById("copyUpi");
+const upiHint = document.getElementById("upiHint");
 const billSection = document.getElementById("billSection");
 const billContent = document.getElementById("billContent");
 
@@ -41,7 +43,14 @@ function getPaymentValues() {
 
 function makeUpiUrl(total) {
   const { upiIdValue, amountValue, businessName, transactionNote } = getPaymentValues();
-  return `upi://pay?pa=${upiIdValue}&pn=${businessName}&am=${amountValue}&cu=INR&tn=${transactionNote}`;
+  const upiUrl = `upi://pay?pa=${upiIdValue}&pn=${businessName}&am=${amountValue}&cu=INR&tn=${transactionNote}`;
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  if (!isAndroid) {
+    return upiUrl;
+  }
+
+  const intentPackage = "com.google.android.apps.nbu.paisa.user";
+  return `intent://pay?pa=${upiIdValue}&pn=${businessName}&am=${amountValue}&cu=INR&tn=${transactionNote}#Intent;scheme=upi;package=${intentPackage};end`;
 }
 
 function buildBill() {
@@ -85,22 +94,28 @@ document.getElementById("scrollToPurchase").addEventListener("click", () => {
 
 quantityInput.addEventListener("input", updateTotals);
 
-document.getElementById("generatePayment").addEventListener("click", () => {
-  const total = getTotal();
-  const url = makeUpiUrl(total);
-  upiLink.href = url;
-  paymentBox.hidden = false;
-  paymentBox.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
 document.getElementById("generateBill").addEventListener("click", buildBill);
 
 document.getElementById("printBill").addEventListener("click", () => window.print());
 
-document.addEventListener("DOMContentLoaded", () => {
+copyUpiButton.addEventListener("click", async () => {
+  const upiId = upiIdEl.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(upiId);
+    upiHint.textContent = "UPI ID copied to clipboard.";
+  } catch {
+    upiHint.textContent = "Copy failed. You can long-press or manually copy the link.";
+  }
+});
+
+function refreshPaymentSection() {
   const total = getTotal();
   upiLink.href = makeUpiUrl(total);
-  paymentBox.hidden = false;
-});
+  upiHint.textContent = /Android/i.test(navigator.userAgent)
+    ? "Android Chrome may open the configured UPI app directly. If not, use copy link."
+    : "If your browser blocks direct opening, use copy link and paste it into your payment app.";
+}
+
+refreshPaymentSection();
 
 updateTotals();
